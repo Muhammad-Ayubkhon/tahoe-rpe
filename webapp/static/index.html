@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tahoe Gym">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Tahoe Gym</title>
+<meta name="description" content="Тренировки с камерой: счёт повторений, техника, скорость и оценка усилия (RPE) по скелету. Видео не покидает устройство.">
+<meta property="og:title" content="Tahoe Gym — тренировки с камерой">
+<meta property="og:description" content="Счёт повторений, техника, скорость и оценка усилия по скелету прямо в браузере.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpath d='M14 26v12M20 20v24M44 20v24M50 26v12M20 32h24' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts/montserrat.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Боковая панель">
+    <button class="burger" id="burger" aria-label="Профиль и настройки"><span></span><span></span><span></span></button>
+    <nav class="rail-icons">
+      <button data-view="train" class="ri active" aria-label="Тренировка" title="Тренировка">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></button>
+      <button data-view="body" class="ri" aria-label="Мышцы" title="Мышцы: 3D-модель и план">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M7 8.5h10M12 8.5v6M9.5 21l2.5-6.5 2.5 6.5M7 8.5l-1.5 5M17 8.5l1.5 5"/></svg></button>
+      <button data-view="history" class="ri" aria-label="История" title="История">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button>
+      <button data-view="progress" class="ri" aria-label="Прогресс" title="Прогресс">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg></button>
+      <button data-view="tools" class="ri" aria-label="Инструменты" title="Инструменты: 1ПМ, блины, разминка">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg></button>
+      <button data-view="guide" class="ri" aria-label="Гид" title="Гид">
+        <svg viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 8h5M9 12h5"/></svg></button>
+    </nav>
+    <div class="rail-status" id="railStatus" title="Состояние камеры"></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="logo">TAHOE<span>GYM</span></div>
+      <nav class="topnav">
+        <button data-view="train" class="tn active">ТРЕНИРОВКА</button>
+        <button data-view="body" class="tn">МЫШЦЫ</button>
+        <button data-view="history" class="tn">ИСТОРИЯ</button>
+        <button data-view="progress" class="tn">ПРОГРЕСС</button>
+        <button data-view="tools" class="tn">ИНСТРУМЕНТЫ</button>
+        <button data-view="guide" class="tn">ГИД</button>
+      </nav>
+      <button class="chip-user" id="btnInstall" hidden title="Установить как приложение">УСТАНОВИТЬ</button>
+      <button class="chip-user lang" id="btnLang" title="Language / Язык">EN</button>
+      <button class="chip-user" id="userChip">—</button>
+    </header>
+
+    <!-- ===================== TRAIN ===================== -->
+    <section class="view active" id="view-train">
+      <div class="hero">
+        <div class="ghost-num" id="ghostNum">01</div>
+
+        <div class="stage">
+          <div class="cam" id="cam">
+            <video id="video" playsinline muted></video>
+            <canvas id="overlay"></canvas>
+
+            <div class="cam-msg" id="camMsg">
+              <p class="cm-title">Камера выключена</p>
+              <ol class="cm-steps">
+                <li>Поставьте ноутбук на уровне пояса.</li>
+                <li>Встаньте под углом 45° в 2–3 м: видны голова и стопы.</li>
+                <li>Покажите 👍 в камеру — подход начнётся, 👎 — закончится.</li>
+              </ol>
+              <div class="cm-actions">
+                <button class="btn-gold" id="btnCam">ВКЛЮЧИТЬ КАМЕРУ</button>
+                <button class="btn-line" id="btnDemoSet" title="Синтетический человек выполняет подход: проверка всего пути без камеры">ДЕМО-ПОДХОД</button>
+              </div>
+              <p class="cm-note">Видео не покидает компьютер. Демо-подход показывает работу без камеры на синтетическом человеке.</p>
+            </div>
+
+            <div class="demo-tag" id="demoTag" hidden>ДЕМО · СИНТЕТИЧЕСКИЙ ЧЕЛОВЕК</div>
+
+            <div class="hud" id="hud" hidden>
+              <div class="hud-reps"><b id="hudReps">0</b><span id="hudTarget">ПОВТ.</span></div>
+              <div class="hud-meta"><span class="rec-dot"></span><span id="hudTime">0:00</span><span id="hudPhase">—</span><span id="hudVel"></span></div>
+            </div>
+            <div class="countdown" id="countdown" hidden><b id="cdNum">3</b><span>ПРИГОТОВЬТЕСЬ</span></div>
+            <div class="gesture" id="gesture" hidden>
+              <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="g-bg"/><circle cx="22" cy="22" r="18" class="g-fg" id="gestureRing"/></svg>
+              <span id="gestureText">Руки вверх</span>
+            </div>
+            <div class="cue" id="cue" hidden></div>
+            <div class="mic" id="mic" hidden><i></i><span id="micText">Слушаю…</span></div>
+            <div class="framing" id="framing" hidden></div>
+            <button class="fs-btn cam-off" id="btnCamOff" aria-label="Выключить камеру" title="Выключить камеру" hidden>
+              <svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6H15a2 2 0 0 1 2 2v1.5l4-2.5v10l-1.5-.9M17 17H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"/></svg></button>
+            <button class="fs-btn" id="btnFs" aria-label="Полный экран" title="Режим зала: полный экран" hidden>
+              <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <div class="limbs" id="limbs">
+            <span data-limb="arms">Руки</span><span data-limb="hands">Пальцы</span><span data-limb="torso">Корпус</span>
+            <span data-limb="legs">Ноги</span><span data-limb="feet">Стопы</span>
+            <span class="fps" id="fps"></span>
+          </div>
+          <div class="tabs" aria-label="Настройки камеры и подсказок">
+        <label class="tab"><span>Камера</span><select id="camSelect"><option>—</option></select></label>
+        <label class="tab"><span>Точность</span><select id="quality">
+          <option value="full">Стандарт</option><option value="heavy">Высокая</option></select></label>
+        <button class="tab toggle on" id="tHands"><i class="sw" aria-hidden="true"></i>Пальцы</button>
+        <button class="tab toggle on" id="tGesture"><i class="sw" aria-hidden="true"></i>Жесты</button>
+        <button class="tab toggle on" id="tAngles"><i class="sw" aria-hidden="true"></i>Углы</button>
+        <button class="tab toggle on" id="tMirror"><i class="sw" aria-hidden="true"></i>Зеркало</button>
+        <button class="tab toggle on" id="tVoice"><i class="sw" aria-hidden="true"></i>Голос</button>
+        <button class="tab toggle" id="tCmd" title="Голосовые команды: «старт», «стоп», «оценка 15», «сохранить»"><i class="sw" aria-hidden="true"></i>Команды</button>
+        <label class="tab"><span>Темп</span><select id="tempo">
+          <option value="">Свободный</option><option value="2-0-1">2-0-1</option><option value="3-1-1">3-1-1</option>
+          <option value="4-0-1">4-0-1</option><option value="3-0-3">3-0-3</option></select></label>
+      </div>
+
+        </div>
+
+        <div class="side">
+          <p class="eyebrow" id="exEyebrow">УПРАЖНЕНИЕ</p>
+          <h1 class="title" id="exTitle">ПРИСЕД<br><em>RPE</em></h1>
+          <p class="plan-line" id="planLine"></p>
+
+          <div class="stats">
+            <div class="stat big"><p class="lab">ПОВТОРЕНИЯ</p><p class="val" id="repCount">0</p></div>
+            <div class="stat"><p class="lab" id="angleLab">УГОЛ КОЛЕНА</p><p class="val sm" id="kneeAngle">—</p></div>
+            <div class="stat"><p class="lab">ФАЗА</p><p class="val sm" id="phase">—</p></div>
+          </div>
+          <div class="depth"><p class="lab">АМПЛИТУДА <span id="depthLab"></span></p><div class="bar"><i id="depthBar"></i><b class="mark" id="depthMark" title="полная амплитуда"></b></div></div>
+
+          <div class="tech">
+            <div class="tech-item" id="techDepth"><p class="lab">ГЛУБИНА</p><p class="tv">—</p></div>
+            <div class="tech-item" id="techForm"><p class="lab" id="techFormLab">КОРПУС</p><p class="tv">—</p></div>
+            <div class="tech-item" id="techTempo"><p class="lab">ТЕМП</p><p class="tv">—</p></div>
+            <div class="tech-item" id="techVel"><p class="lab">СКОРОСТЬ</p><p class="tv">—</p></div>
+          </div>
+
+          <div class="fields">
+            <label>Упражнение
+              <select id="exercise">
+                <optgroup label="С оценкой RPE (модель)">
+                  <option value="bodyweight">Приседания без веса</option>
+                  <option value="barbell">Приседания со штангой</option>
+                  <option value="goblet">Гоблет-присед</option>
+                  <option value="flywheel">Присед на маховике</option>
+                </optgroup>
+                <optgroup label="Счёт и техника">
+                  <option value="lunge">Выпады</option>
+                  <option value="pushup">Отжимания</option>
+                </optgroup>
+              </select></label>
+            <label>Программа <select id="plan"></select></label>
+            <label>Вес, кг <input id="weight" type="number" min="0" step="2.5" value="0"></label>
+          </div>
+          <div class="recommend" id="recommend" hidden></div>
+
+          <button class="btn-gold big" id="btnSet" disabled>НАЧАТЬ ПОДХОД</button>
+          <p class="hint" id="setHint">Сначала включите камеру.</p>
+        </div>
+      </div>
+
+
+      <div class="strip">
+        <button class="strip-side" id="prevSet"><b>‹</b><span id="prevLabel">Подходов пока нет</span></button>
+        <div class="strip-mid"><div class="dots" id="dots"></div><p id="todaySum"></p>
+          <button class="link-btn" id="btnSummary" hidden>ИТОГ ТРЕНИРОВКИ →</button></div>
+        <button class="strip-side right" id="restBtn"><span id="restLabel">Отдых 1:30</span><b>›</b></button>
+      </div>
+    </section>
+
+    <!-- ===================== HISTORY ===================== -->
+    <section class="view" id="view-body">
+      <div class="page-head"><h2>ВЫБЕРИТЕ <em>МЫШЦЫ</em></h2></div>
+      <div class="body-grid">
+        <div class="panel body-stage">
+          <div class="body3d" id="body3d"><div class="b3-tip" id="b3Tip" hidden></div>
+            <p class="b3-msg" id="b3Msg">Загрузка 3D-модели…</p></div>
+          <div class="b3-ctrl">
+            <button class="btn-line" id="b3Front">СПЕРЕДИ</button>
+            <button class="btn-line" id="b3Back">СЗАДИ</button>
+            <button class="btn-line" id="b3Heat" title="Подсветка по подходам за последние 7 дней">НАГРУЗКА ЗА НЕДЕЛЮ</button>
+            <button class="btn-line" id="b3Clear">СБРОСИТЬ</button>
+          </div>
+          <p class="note">Тяните, чтобы повернуть. Нажмите на мышцу, чтобы выбрать её.</p>
+        </div>
+        <div class="panel">
+          <h3>Что качаем</h3>
+          <div class="m-chips" id="mChips"></div>
+          <h3 class="m-plan-h">План на сегодня</h3>
+          <p class="note" id="mPlanNote"></p>
+          <div class="m-plan" id="mPlan"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="page-head">
+        <h2>ИСТОРИЯ <em>ПОДХОДОВ</em></h2>
+        <div class="actions"><button class="btn-line" id="btnPdf">ОТЧЁТ PDF</button>
+          <button class="btn-line" id="btnCsv">СКАЧАТЬ CSV</button>
+          <button class="btn-line danger" id="btnClear">ОЧИСТИТЬ</button></div>
+      </div>
+      <div id="historyBody"></div>
+    </section>
+
+    <!-- ===================== PROGRESS ===================== -->
+    <section class="view" id="view-progress">
+      <div class="page-head"><h2>ВАШ <em>ПРОГРЕСС</em></h2></div>
+      <p class="demo-banner" id="demoBanner" hidden>Это демо-профиль: все подходы синтетические, вымышленного человека. В экспорт эксперимента они не попадают.</p>
+      <div class="tiles" id="tiles"></div>
+      <div class="two">
+        <div class="panel"><h3>Регулярность</h3>
+          <p class="note">Подходы по дням за 12 недель. Чем ярче клетка, тем больше подходов.</p>
+          <div id="calendar" class="chart"></div><p class="note" id="streak"></p></div>
+        <div class="panel"><h3>Личные рекорды</h3>
+          <p class="note">Лучший вес для упражнений с весом, иначе — больше всего повторений в подходе.</p>
+          <div id="records"></div></div>
+      </div>
+      <div class="panel"><h3>Достижения <span class="badge-count" id="achCount"></span></h3>
+        <p class="note">Награды за регулярность и честную работу — не за рекордный вес любой ценой.</p>
+        <div class="achs" id="achs"></div></div>
+      <div class="panel exp"><h3>Эксперимент: помогает ли калибровка?</h3>
+        <p class="note">Наш проект показал, что модель не знает, на каком уровне шкалы человек ставит оценки. Здесь проверяется ответ на это на ваших же подходах: для каждого подхода начиная с четвёртого три оценки строятся только по предыдущим подходам и сравниваются с вашей оценкой.</p>
+        <div id="expBody"></div>
+        <div class="res-actions left"><button class="btn-line" id="btnExpCsv">ЭКСПОРТ ДЛЯ ЭКСПЕРИМЕНТА</button></div></div>
+      <div class="panel"><h3>Усилие по подходам</h3>
+        <p class="note">Ваша оценка по Боргу, оценка модели и оценка после персональной калибровки.</p>
+        <div id="chartRpe" class="chart"></div></div>
+      <div class="two">
+        <div class="panel"><h3>Замедление подъёма</h3>
+          <p class="note">Насколько дольше вы вставали в последней трети подхода, чем в первой.</p>
+          <div id="chartFatigue" class="chart"></div></div>
+        <div class="panel"><h3>Объём по дням</h3>
+          <p class="note">Повторения за день; для подходов с весом — тоннаж (вес × повторения).</p>
+          <div id="chartVolume" class="chart"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== TOOLS ===================== -->
+    <section class="view" id="view-tools">
+      <div class="page-head"><h2>ИНСТРУМЕНТЫ <em>ЗАЛА</em></h2></div>
+      <div class="two">
+        <div class="panel"><h3>Максимум на 1 раз (1ПМ)</h3>
+          <p class="note">По весу и числу повторений в подходе до отказа или почти до отказа. Формулы Эпли и Бжицки; после 12 повторений оценка грубая.</p>
+          <div class="calc">
+            <label>Вес, кг <input id="rmW" type="number" min="0" step="2.5" value="80"></label>
+            <label>Повторений <input id="rmR" type="number" min="1" max="30" value="5"></label>
+            <button class="btn-line" id="rmFromHist" title="Лучший подход из истории">ИЗ ИСТОРИИ</button>
+          </div>
+          <div class="big-out"><span>1ПМ ≈</span><b id="rmOut">—</b><small id="rmNote"></small></div>
+          <div class="scroll"><table class="pct" id="rmTable"></table></div></div>
+        <div class="panel"><h3>Блины на штангу</h3>
+          <p class="note">Сколько повесить на каждую сторону. Олимпийский гриф 20 кг, женский 15 кг, замки не учитываются.</p>
+          <div class="calc">
+            <label>Нужный вес, кг <input id="plW" type="number" min="0" step="2.5" value="142.5"></label>
+            <label>Гриф <select id="plBar"><option value="20">20 кг</option><option value="15">15 кг</option><option value="10">10 кг</option></select></label>
+          </div>
+          <div id="plViz" class="bar-viz"></div>
+          <p class="plate-text" id="plText"></p></div>
+      </div>
+      <div class="two">
+        <div class="panel"><h3>Разминка</h3>
+          <p class="note">Подводящие подходы к рабочему весу: от пустого грифа к ~85%, с падающим числом повторений, чтобы не устать до рабочих подходов.</p>
+          <div class="calc">
+            <label>Рабочий вес, кг <input id="wuW" type="number" min="0" step="2.5" value="80"></label>
+            <label>Повторений в рабочем <input id="wuR" type="number" min="1" max="20" value="5"></label>
+            <button class="btn-line" id="wuFromTrain" title="Вес с экрана тренировки">ИЗ ТРЕНИРОВКИ</button>
+          </div>
+          <div class="scroll"><table class="pct" id="wuTable"></table></div></div>
+        <div class="panel"><h3>Расчётный 1ПМ по истории</h3>
+          <p class="note">Лучший расчётный максимум за каждый тренировочный день. Растёт — значит, программа работает.</p>
+          <label class="inline">Упражнение <select id="rmEx"></select></label>
+          <div id="rmChart" class="chart"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== GUIDE ===================== -->
+    <section class="view" id="view-guide">
+      <div class="page-head"><h2>КАК ЭТО <em>РАБОТАЕТ</em></h2></div>
+      <div class="cards">
+        <article class="card"><p class="k">01</p><h3>Как встать</h3>
+          <ul><li>Под углом примерно 45° к камере: так видны обе руки и обе ноги.</li>
+            <li>2–3 метра от камеры, в кадре голова и стопы. Для отжиманий — боком.</li>
+            <li>Ровный свет спереди, облегающая одежда.</li>
+            <li>Все метки под видео должны гореть белым.</li></ul></article>
+        <article class="card"><p class="k">02</p><h3>Жесты</h3>
+          <ul><li>👍 большой палец вверх, держать ~0,7 с — отсчёт и подход.</li>
+            <li>👎 палец вниз — подход закончится и уйдёт в модель; во время отсчёта — отмена.</li>
+            <li>На экране результата: 👍 — сохранить, 👎 — не сохранять.</li>
+            <li>Руки над головой тоже работают; пробел и кнопка — если стоите рядом.</li></ul></article>
+        <article class="card"><p class="k">03</p><h3>Шкала Борга 6–20</h3>
+          <ul class="borg-list" id="borgList"></ul></article>
+        <article class="card"><p class="k">04</p><h3>Наша модель</h3>
+          <p>Основа приложения — проект Team Tahoe. Скелет переводится в координаты тела и масштабируется по длине ноги. Приседания находятся по движению таза, а подход делится на ранние и поздние трети. Четыре модели (поза или движение × ранние или поздние повторения) обучены на 133 подходах 12 участников датасета PERSIST. Поэтому оценка RPE есть только для приседаний.</p></article>
+        <article class="card"><p class="k">05</p><h3>Честно о точности</h3>
+          <p>Для нового человека модель ошибается в среднем на 1,8 балла и почти не лучше средней оценки: люди по-разному пользуются шкалой. Поэтому приложение учится на ваших оценках: после трёх подходов с вашей оценкой появляется калибровка, а раздел «Прогресс» показывает, помогает ли она именно вам. Это не медицинский прибор.</p></article>
+        <article class="card"><p class="k">06</p><h3>Скорость и техника</h3>
+          <p>Скорость подъёма — пиковая скорость таза (у отжиманий — плеч) в длинах ноги или руки в секунду. Когда она падает на заданный процент от лучших первых повторений, приложение предлагает закончить подход: это стандартный приём в силовом тренинге, и он согласуется с нашим выводом о замедлении к концу подхода.</p></article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== RESULT ===================== -->
+<div class="overlay" id="resultOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <button class="close" id="resClose" aria-label="Закрыть">×</button>
+    <div id="resLoading" class="loading"><i></i><p id="resLoadText">Модель анализирует подход…</p></div>
+    <div id="resError" class="res-error" hidden></div>
+    <div id="resBody" hidden>
+      <p class="eyebrow" id="resEyebrow">РЕЗУЛЬТАТ ПОДХОДА</p>
+      <h2 id="resTitle"><span id="resReps">0</span> ПОВТОРЕНИЙ <em id="resTime"></em></h2>
+      <div class="res-grid">
+        <div class="res-main" id="resModelBlock">
+          <p class="lab">ОЦЕНКА МОДЕЛИ</p>
+          <p class="huge" id="resModel">—</p>
+          <p class="note" id="resCalib"></p>
+          <div class="conds" id="resConds"></div>
+        </div>
+        <div class="res-own">
+          <p class="lab">ВАША ОЦЕНКА ПО БОРГУ</p>
+          <div class="borg" id="borgPicker"></div>
+          <p class="borg-text" id="borgText">Насколько тяжело было? Выберите число.</p>
+          <div class="advice" id="advice"></div>
+        </div>
+      </div>
+      <div class="res-tech" id="resTech"></div>
+      <div class="panel inner sess" id="resSession" hidden><h3>Усталость по подходам сегодня</h3>
+        <p class="note">Этот подход в сравнении с первым подходом упражнения сегодня. Прогноз — по тренду ваших оценок за день; это подсказка, а не проверенная модель.</p>
+        <div id="sessBody"></div></div>
+      <div class="panel inner replay"><h3>Повтор повторения</h3>
+        <div class="replay-wrap">
+          <canvas id="replayCanvas" aria-label="Анимация скелета выбранного повторения"></canvas>
+          <div class="replay-side">
+            <p class="note">Только скелет, без видео. Красным отмечены повторения с замечаниями; по умолчанию показано самое слабое.</p>
+            <div class="rep-btns" id="repBtns"></div>
+            <button class="btn-line" id="btnCompare">СРАВНИТЬ С ЛУЧШИМ</button>
+            <p class="note cmp-legend" id="cmpLegend" hidden><i class="sw cur"></i>выбранное <i class="sw ghost"></i>лучшее повторение (по фазе движения)</p>
+            <p class="replay-info" id="replayInfo"></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel inner"><h3>Темп каждого повторения</h3>
+        <p class="note" id="tempoNote">Высота столбика — время повторения: внизу спуск, сверху подъём. Синим — ранняя треть подхода, белым — поздняя.</p>
+        <div id="tempoChart" class="chart"></div>
+        <p class="fatigue" id="fatigueText"></p></div>
+      <p class="warn" id="resWarn"></p>
+      <div class="res-actions">
+        <button class="btn-line" id="btnDiscard">НЕ СОХРАНЯТЬ</button>
+        <button class="btn-gold" id="btnSave">СОХРАНИТЬ И ОТДЫХ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== REST ===================== -->
+<div class="rest" id="rest" hidden>
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="r-bg"/><circle cx="60" cy="60" r="52" class="r-fg" id="restRing"/></svg>
+  <div class="r-txt"><p class="lab">ОТДЫХ</p><p class="r-time" id="restTime">1:30</p>
+    <div class="r-btns"><button id="restMinus">−15</button><button id="restPlus">+15</button><button id="restStop">СТОП</button></div></div>
+</div>
+
+<!-- ===================== PROFILE ===================== -->
+<div class="overlay" id="profileOverlay" hidden>
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="profTitle">
+    <button class="close" id="profClose" aria-label="Закрыть">×</button>
+    <p class="eyebrow">ПРОФИЛЬ</p>
+    <h2 id="profTitle">НАСТРОЙКИ</h2>
+    <div class="prof-switch">
+      <label>Кто тренируется <select id="pSelect"></select></label>
+      <button class="btn-line" id="pNew">+ НОВЫЙ</button>
+      <button class="btn-line danger" id="pDelete">УДАЛИТЬ</button>
+      <button class="btn-line" id="pDemo" title="Профиль вымышленного человека с 4 неделями тренировок">+ ДЕМО-ПРОФИЛЬ</button>
+    </div>
+    <div class="form">
+      <label>Имя <input id="pName" maxlength="40" placeholder="Ваше имя"></label>
+      <label>Целевая зона, от <input id="pLo" type="number" min="6" max="20" value="13"></label>
+      <label>до <input id="pHi" type="number" min="6" max="20" value="15"></label>
+      <label>Отдых по умолчанию, с <input id="pRest" type="number" min="15" max="600" step="15" value="90"></label>
+      <label>Обратный отсчёт, с <input id="pCount" type="number" min="0" max="10" value="3"></label>
+      <label>Порог потери скорости, % <input id="pVloss" type="number" min="5" max="60" step="5" value="25"></label>
+      <label class="check"><input id="pAuto" type="checkbox"> Автостоп: закончить подход при потере скорости или по цели программы</label>
+    </div>
+    <p class="note">Все данные хранятся только в этом браузере. Видео никуда не отправляется: на локальный сервер уходят только координаты суставов готового подхода.</p>
+    <div class="res-actions"><button class="btn-gold" id="profSave">СОХРАНИТЬ</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="summaryOverlay" hidden>
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <button class="close" id="sumClose" aria-label="Закрыть">×</button>
+    <p class="eyebrow">ИТОГ ТРЕНИРОВКИ</p>
+    <h2 id="sumTitle">ОТЛИЧНАЯ РАБОТА</h2>
+    <canvas id="sumCanvas" width="1080" height="1350" class="sum-card"></canvas>
+    <div class="res-actions"><button class="btn-line" id="sumCopy">КОПИРОВАТЬ ТЕКСТ</button><button class="btn-gold" id="sumPng">СКАЧАТЬ КАРТИНКУ</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<section id="report" aria-hidden="true"></section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
