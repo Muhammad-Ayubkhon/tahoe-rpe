@@ -1,0 +1,423 @@
+representation,feature,description
+spatial,S_pose_SPINE_NAVEL_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_x_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_y_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_z_mean,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_height_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_left_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_right_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_left_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_right_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_left_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_right_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_incl_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_head_flex_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_lateral_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_stance_width_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_width_ratio_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_lat_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_fwd_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_asym_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_asym_mean,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pose_SPINE_NAVEL_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_x_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_y_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_z_std,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_height_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_left_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_right_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_left_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_right_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_left_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_right_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_incl_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_head_flex_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_lateral_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_stance_width_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_width_ratio_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_lat_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_fwd_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_asym_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_asym_std,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pose_SPINE_NAVEL_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_x_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_y_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_z_p05,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_height_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_left_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_right_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_left_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_right_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_left_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_right_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_incl_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_head_flex_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_lateral_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_stance_width_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_width_ratio_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_lat_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_fwd_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_asym_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_asym_p05,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pose_SPINE_NAVEL_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_x_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_y_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_z_p50,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_height_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_left_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_right_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_left_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_right_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_left_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_right_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_incl_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_head_flex_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_lateral_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_stance_width_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_width_ratio_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_lat_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_fwd_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_asym_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_asym_p50,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pose_SPINE_NAVEL_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_NAVEL_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SPINE_CHEST_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_NECK_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HEAD_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_LEFT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_SHOULDER_RIGHT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_LEFT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_HIP_RIGHT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_LEFT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_KNEE_RIGHT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_LEFT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_ANKLE_RIGHT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_LEFT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_x_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_y_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_pose_FOOT_RIGHT_z_p95,"normalised joint coordinate (pelvis-relative, canonical axes, leg lengths)"
+spatial,S_height_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_left_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_right_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_left_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_right_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_left_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_ankle_right_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_incl_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_head_flex_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_trunk_lateral_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_stance_width_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_width_ratio_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_lat_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_pelvis_over_ankle_fwd_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_knee_asym_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatial,S_hip_asym_p95,distribution statistic of a per-frame angle / position signal (order-invariant)
+spatiotemporal,T_duration_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_duration_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_duration_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_descent_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_descent_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_descent_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_ascent_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_ascent_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_t_ascent_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_asc_desc_ratio_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_asc_desc_ratio_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_asc_desc_ratio_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_depth_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_depth_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_depth_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_knee_rom_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_knee_rom_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_knee_rom_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_hip_rom_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_hip_rom_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_hip_rom_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_trunk_rom_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_trunk_rom_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_trunk_rom_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_desc_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_desc_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_desc_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_asc_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_asc_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_asc_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_mean_asc_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_mean_asc_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_mean_asc_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_time_to_peak_asc_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_time_to_peak_asc_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_time_to_peak_asc_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_ext_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_ext_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_ext_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_flex_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_flex_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_knee_flex_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_hip_ext_vel_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_hip_ext_vel_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_hip_ext_vel_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_acc_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_acc_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_peak_acc_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_jerk_rms_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_jerk_rms_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_jerk_rms_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_bottom_pause_mean,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_bottom_pause_cv,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_bottom_pause_slope,per-repetition kinematic descriptor aggregated over the segment's reps (mean / CV / slope)
+spatiotemporal,T_traj_height_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_height_vel_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_mean_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_hip_mean_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_ankle_mean_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_trunk_incl_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph0,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph1,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph2,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph3,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph4,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph5,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph6,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph7,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph8,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_ph9,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_traj_knee_width_ratio_rep_var,phase-normalised mean repetition trajectory (10 phases) or inter-rep variability
+spatiotemporal,T_cadence,repetitions per second within the segment
