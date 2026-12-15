@@ -1,0 +1,13 @@
+subject,sets_with_skeleton,rpe_labels,set_times,labels_match_sets,rpe_in_borg_range,frame_interval_ms,max_abs_start_offset_s,min_set_coverage,min_set_duration_s,max_set_duration_s
+subject_01,12,12,12,True,True,33.333,4.453,0.57,23.6,40.1
+subject_02,12,12,12,True,True,33.333,3.253,0.94,27.2,36.1
+subject_03,12,12,12,True,True,33.333,9.958,0.7,30.8,42.9
+subject_04,12,12,12,True,True,33.333,15.6,0.92,31.4,43.9
+subject_05,12,12,12,True,True,33.333,5.717,0.86,31.3,46.3
+subject_06,12,12,12,True,True,33.333,70.126,0.17,14.3,50.4
+subject_07,12,12,12,True,True,33.333,4.553,0.82,26.2,33.7
+subject_08,12,12,12,True,True,33.333,24.762,0.5,36.8,44.0
+subject_09,12,12,12,True,True,33.333,6.91,0.78,29.4,37.9
+subject_10,5,5,6,True,True,33.333,60.8,0.25,20.8,69.1
+subject_11,12,12,12,True,True,33.333,5.843,0.83,30.0,34.9
+subject_12,12,12,12,True,True,33.333,4.972,0.68,33.6,36.9

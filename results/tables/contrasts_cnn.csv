@@ -1,0 +1,8 @@
+hypothesis,contrast,metric,estimate,ci_low,ci_high,p_boot_two_sided,wilcoxon_p,n_participants,participants_negative,participants_positive,ci_excludes_0,practically_meaningful,wilcoxon_p_holm
+H1,late − early (spatial),MAE,-0.03376404402029931,-0.204694746818223,0.1390773561255211,0.7268,0.9697265625,12,7,5,False,False,1.0
+H1,late − early (temporal_cnn),MAE,0.010074830593022943,-0.11622641715738509,0.11983356624016381,0.8176,0.423828125,12,4,8,False,False,1.0
+H1,late − early (both representations),MAE,-0.011844606713638184,-0.12258881935127099,0.08985109530425354,0.8608,0.90966796875,12,6,6,False,False,1.0
+H2,temporal_cnn − spatial (early),MAE,-0.041387503445448726,-0.23006207239549023,0.22223986235610307,0.6752,0.38037109375,12,9,3,False,False,1.0
+H2,temporal_cnn − spatial (late),MAE,0.0024513711678735284,-0.1603295896114042,0.1277079956294104,0.9072,0.38037109375,12,4,8,False,False,1.0
+H2,temporal_cnn − spatial (both segments),MAE,-0.019468066138787488,-0.17411947301357944,0.14700017930707115,0.7976,0.90966796875,12,6,6,False,False,1.0
+H3,DiD: (late−early)temporal − (late−early)spatial,MAE,0.043838874613322254,-0.1862844131807377,0.2240336923104311,0.64,0.38037109375,12,3,9,False,False,1.0

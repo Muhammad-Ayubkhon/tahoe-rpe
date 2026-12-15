@@ -1,0 +1,26 @@
+| subject | representation | mean_rpe | mean_error | mae |
+|---|---|---|---|---|
+| subject_01 | spatial | 15.833 | 0.004 | 2.117 |
+| subject_01 | spatiotemporal | 15.833 | 1.041 | 2.284 |
+| subject_02 | spatial | 14.083 | 1.643 | 1.671 |
+| subject_02 | spatiotemporal | 14.083 | 1.636 | 1.662 |
+| subject_03 | spatial | 13.583 | 1.884 | 2.327 |
+| subject_03 | spatiotemporal | 13.583 | 2.089 | 2.377 |
+| subject_04 | spatial | 16.000 | -1.100 | 2.215 |
+| subject_04 | spatiotemporal | 16.000 | -2.459 | 2.945 |
+| subject_05 | spatial | 17.333 | -1.975 | 2.391 |
+| subject_05 | spatiotemporal | 17.333 | -1.692 | 2.169 |
+| subject_06 | spatial | 15.222 | 0.233 | 1.353 |
+| subject_06 | spatiotemporal | 15.222 | 0.398 | 1.367 |
+| subject_07 | spatial | 15.833 | -1.420 | 1.836 |
+| subject_07 | spatiotemporal | 15.833 | -0.833 | 1.737 |
+| subject_08 | spatial | 14.417 | 1.896 | 1.896 |
+| subject_08 | spatiotemporal | 14.417 | 1.280 | 1.461 |
+| subject_09 | spatial | 16.833 | -1.003 | 2.359 |
+| subject_09 | spatiotemporal | 16.833 | -1.309 | 2.587 |
+| subject_10 | spatial | 17.250 | -2.085 | 2.524 |
+| subject_10 | spatiotemporal | 17.250 | -2.280 | 2.590 |
+| subject_11 | spatial | 15.833 | 0.083 | 0.902 |
+| subject_11 | spatiotemporal | 15.833 | -0.344 | 1.086 |
+| subject_12 | spatial | 15.833 | -0.482 | 0.885 |
+| subject_12 | spatiotemporal | 15.833 | -0.233 | 0.847 |
