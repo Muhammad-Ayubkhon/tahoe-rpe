@@ -1,0 +1,62 @@
+{
+  "stage": "exploratory",
+  "timestamp": "2026-12-04T13:31:33",
+  "python": "3.9.6",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.6.1",
+    "torch": "2.8.0",
+    "matplotlib": "3.9.4"
+  },
+  "seed": 42,
+  "config": {
+    "ROOT": "/Users/mac/Documents/cau/tasK_ata",
+    "DATA_ZIP": "/Users/mac/Documents/cau/tasK_ata/data/raw/PERSIST.zip",
+    "DATA_DIR": "/Users/mac/Documents/cau/tasK_ata/data/PERSIST",
+    "CACHE_DIR": "/Users/mac/Documents/cau/tasK_ata/data/cache",
+    "RESULTS_DIR": "/Users/mac/Documents/cau/tasK_ata/results",
+    "FIG_DIR": "/Users/mac/Documents/cau/tasK_ata/results/figures",
+    "TABLE_DIR": "/Users/mac/Documents/cau/tasK_ata/results/tables",
+    "SEED": 42,
+    "FPS": 30.0,
+    "SMOOTH_WINDOW": 9,
+    "SMOOTH_ORDER": 3,
+    "REP_PROMINENCE": 0.4,
+    "REP_MIN_DISTANCE_S": 0.8,
+    "MIN_REPS_PRIMARY": 6,
+    "MIN_COVERAGE": 0.5,
+    "EARLY_LATE_FRACTION": 0.3333333333333333,
+    "SENSITIVITY_FRACTIONS": [
+      0.25,
+      0.3333333333333333,
+      0.5
+    ],
+    "REP_RESAMPLE": 50,
+    "TRAJ_PHASES": 10,
+    "INNER_SPLITS": 5,
+    "N_BOOTSTRAP": 5000,
+    "CI_LEVEL": 0.95,
+    "MEANINGFUL_DIFF": 0.5,
+    "CONDITIONS": [
+      [
+        "early",
+        "spatial"
+      ],
+      [
+        "late",
+        "spatial"
+      ],
+      [
+        "early",
+        "spatiotemporal"
+      ],
+      [
+        "late",
+        "spatiotemporal"
+      ]
+    ]
+  }
+}

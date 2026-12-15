@@ -1,0 +1,22 @@
+| segment | representation | feature | mean_within_rho | participants_positive | n |
+|---|---|---|---|---|---|
+| late | spatiotemporal | T_traj_height_vel_ph8 | -0.536 | 2 | 12 |
+| late | spatiotemporal | T_traj_trunk_incl_ph2 | 0.531 | 12 | 12 |
+| late | spatiotemporal | T_traj_trunk_incl_ph3 | 0.490 | 12 | 12 |
+| late | spatial | S_pose_ANKLE_RIGHT_z_std | 0.483 | 11 | 12 |
+| early | spatiotemporal | T_peak_knee_ext_vel_mean | -0.483 | 2 | 12 |
+| late | spatiotemporal | T_peak_asc_vel_mean | -0.477 | 2 | 12 |
+| late | spatial | S_pose_SPINE_CHEST_z_p05 | -0.468 | 1 | 12 |
+| early | spatial | S_pose_SHOULDER_LEFT_z_p05 | -0.467 | 2 | 12 |
+| late | spatial | S_trunk_incl_p50 | 0.459 | 10 | 12 |
+| late | spatial | S_pose_SHOULDER_LEFT_z_p05 | -0.454 | 2 | 12 |
+| early | spatial | S_pose_SPINE_NAVEL_z_std | 0.451 | 11 | 12 |
+| late | spatial | S_pose_SHOULDER_LEFT_z_p50 | -0.448 | 1 | 12 |
+| early | spatial | S_pose_SPINE_CHEST_z_std | 0.448 | 10 | 12 |
+| late | spatiotemporal | T_traj_trunk_incl_ph4 | 0.441 | 12 | 12 |
+| early | spatial | S_pose_SPINE_NAVEL_y_std | 0.426 | 10 | 12 |
+| early | spatial | S_trunk_incl_std | 0.422 | 12 | 12 |
+| early | spatiotemporal | T_traj_height_vel_ph8 | -0.411 | 1 | 12 |
+| early | spatiotemporal | T_peak_asc_vel_mean | -0.395 | 2 | 12 |
+| early | spatiotemporal | T_trunk_rom_mean | 0.390 | 11 | 12 |
+| early | spatiotemporal | T_mean_asc_vel_mean | -0.359 | 2 | 12 |
