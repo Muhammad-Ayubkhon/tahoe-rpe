@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tahoe · P29 · A1 poster</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  :root{
+    --bg0:#0d131d; --bg1:#18222f; --ink:#e9eef5; --mut:#9aa8ba; --dim:#64748a;
+    --teal:#4fd1c5; --amber:#ffb36b; --red:#ff8a80; --line:rgba(255,255,255,.12); --card:rgba(255,255,255,.045);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:594mm;height:841mm;overflow:hidden}
+  body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       background:radial-gradient(120% 60% at 50% 18%,#223047 0%,var(--bg1) 45%,var(--bg0) 100%);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:25px;line-height:1.38;position:relative}
+  .mono{font-family:"SF Mono",Menlo,monospace}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+       background-size:90px 90px;opacity:.18;-webkit-mask-image:linear-gradient(#000 0%,#000 30%,transparent 46%)}
+  .wrap{position:relative;padding:0 110px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:76px}
+  .top img{height:104px}
+  .top .r{text-align:right;font-size:46px;line-height:1.15}
+  .top .r b{font-weight:700;display:block}
+  .top .r span{font-weight:400;color:#d3dbe6}
+
+  .hero{position:relative;height:540px;margin-top:20px}
+  .hero svg{position:absolute;inset:0;width:100%;height:100%}
+
+  .kicker{text-align:center;letter-spacing:.42em;font-size:30px;color:#b9c6d8;font-weight:600;margin-top:10px}
+  h1{margin:0;text-align:center;font-size:196px;line-height:.98;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .h1b{text-align:center;font-size:68px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
+  .sub{text-align:center;font-size:33px;color:#b9c6d8;margin-top:10px}
+
+  .label{display:flex;align-items:center;gap:30px;margin:46px 0 24px;font-size:25px;letter-spacing:.34em;color:#b9c6d8;font-weight:600}
+  .label::before,.label::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+
+  .pipe{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr 50px 1fr 50px 1fr;align-items:start}
+  .pipe .arr{color:#8796ab;font-size:40px;text-align:center;margin-top:52px}
+  .step .box{height:160px;border-radius:26px;border:2px solid rgba(255,255,255,.16);
+       background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .step .box svg{width:86%;height:86%}
+  .step .cap{text-align:center;margin-top:12px;font-size:26px}
+  .step .cap b{font-weight:700}
+  .step .cap i{font-style:normal;color:var(--dim);margin-right:8px}
+  .step .cap span{display:block;color:var(--mut);font-size:21px;margin-top:2px;line-height:1.25}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:40px}
+  .stat{text-align:center;padding:0 30px}
+  .stat + .stat{border-left:2px solid rgba(255,255,255,.14)}
+  .stat .n{font-size:88px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .stat .n small{font-size:58px;color:var(--mut);font-weight:700;letter-spacing:0}
+  .stat .t{color:var(--mut);font-size:23px;margin-top:10px;line-height:1.3}
+  .stat .t b{color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:34px;margin-top:40px}
+  .card{background:var(--card);border:2px solid rgba(255,255,255,.10);border-radius:24px;padding:24px 30px 18px;font-size:22.5px;line-height:1.33}
+  .card + .card{margin-top:26px}
+  .card h2{margin:0 0 10px;font-size:31px;font-weight:750;letter-spacing:-.005em}
+  .card h2 .n{color:var(--teal);font-family:"SF Mono",Menlo,monospace;font-size:26px;margin-right:14px;font-weight:600;vertical-align:4px}
+  .card p{margin:0 0 8px}
+  .card ul{margin:0 0 6px;padding-left:30px}.card li{margin-bottom:5px}
+  .rq{border-left:7px solid var(--teal);padding:2px 0 2px 20px;font-size:24px;font-weight:600;margin:4px 0 14px}
+  .hyp{display:grid;grid-template-columns:70px 1fr auto;row-gap:8px;column-gap:10px;align-items:center;font-size:22px}
+  .hyp b{color:var(--teal);font-family:"SF Mono",Menlo,monospace}
+  .chip{font-size:16px;font-weight:700;letter-spacing:.06em;padding:5px 12px;border-radius:30px;border:2px solid var(--red);color:var(--red);white-space:nowrap}
+  .fig{background:#fff;border-radius:14px;padding:8px;margin:6px 0 6px}
+  .fig img{width:100%;display:block}
+  .fc{font-size:19px;color:var(--mut);line-height:1.3}
+  table{width:100%;border-collapse:collapse;font-size:21px;margin:2px 0 6px}
+  th{text-align:left;color:var(--mut);font-weight:600;padding:5px 8px;border-bottom:2px solid rgba(255,255,255,.25);white-space:nowrap}
+  td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.10);white-space:nowrap}
+  td.num{font-family:"SF Mono",Menlo,monospace;font-size:20px}
+  tr.base td{color:var(--amber);font-weight:700}
+  tr.ref td{color:var(--teal);font-style:italic}
+  .hl{color:var(--teal);font-weight:700}
+
+  .row2{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:26px}
+  .demo{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+  .demo img{width:100%;border-radius:14px;display:block;border:2px solid rgba(255,255,255,.14)}
+  .concl{background:linear-gradient(150deg,rgba(79,209,197,.20),rgba(79,209,197,.05));border:2px solid rgba(79,209,197,.55)}
+
+  footer{position:absolute;left:0;right:0;bottom:0;padding:22px 110px 30px;border-top:2px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25)}
+  .names{text-align:center;font-size:34px;font-weight:700}
+  .names span{color:var(--dim);font-weight:400;margin:0 18px}
+  .names em{font-style:normal;font-weight:400;color:var(--mut);font-size:30px;margin-left:10px}
+  .adv{text-align:center;color:var(--mut);font-size:24px;margin-top:4px}
+  .meta{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;margin-top:14px;font-size:17.5px;color:var(--mut);line-height:1.38}
+  .meta b{color:#d7dfea}
+  .repo{color:var(--teal);font-family:"SF Mono",Menlo,monospace;font-size:23px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="wrap">
+
+  <div class="top">
+    <img src="img/cau_logo_white.png" alt="Central Asian University">
+    <div class="r"><b>Computer Vision</b><span>Final project · P29 Tahoe</span></div>
+  </div>
+
+  <!-- hero: schematic artwork drawn in code (not participant data) -->
+  <div class="hero">
+    <svg viewBox="0 0 2025 650" preserveAspectRatio="xMidYMin meet">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#4fd1c5" stop-opacity=".55"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowA"><stop offset="0" stop-color="#ffb36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+        <linearGradient id="floor" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g transform="translate(-10,-22) scale(.66)">
+        <ellipse cx="600" cy="560" rx="560" ry="470" fill="url(#glow)" opacity=".35"/>
+        <line x1="150" y1="985" x2="1050" y2="985" stroke="url(#floor)" stroke-width="4"/>
+        <g id="ghost" stroke="#9fb3cc" stroke-opacity=".28" stroke-width="16" stroke-linecap="round" fill="none"></g>
+        <g id="pose" stroke="#e9eef5" stroke-width="18" stroke-linecap="round" fill="none"></g>
+        <g id="joints"></g>
+        <g id="hud" font-family="SF Mono,Menlo,monospace" font-size="32" fill="#dbe4ef"></g>
+      </g>
+      <path d="M548 452 L640 300 L700 300" stroke="#ffb36b" stroke-width="3" fill="none" stroke-opacity=".8"/>
+      <g transform="translate(720,40)">
+        <text x="0" y="0" font-family="SF Mono,Menlo,monospace" font-size="26" fill="#b9c6d8">■ pelvis height · one set of 12 squats (schematic)</text>
+        <rect id="early" y="40" height="330" fill="#4fd1c5" opacity=".13" rx="10"/>
+        <rect id="late" y="40" height="330" fill="#ffb36b" opacity=".14" rx="10"/>
+        <path id="trace" fill="none" stroke="#e9eef5" stroke-width="5" stroke-linejoin="round"/>
+        <text id="tE" y="412" font-family="SF Mono,Menlo,monospace" font-size="26" fill="#4fd1c5">early ⅓ · fast ascents</text>
+        <text id="tL" y="412" font-family="SF Mono,Menlo,monospace" font-size="26" fill="#ffb36b">late ⅓ · slower</text>
+        <text x="0" y="470" font-family="SF Mono,Menlo,monospace" font-size="24" fill="#8796ab">does the camera see how hard it felt?</text>
+      </g>
+      <g transform="translate(1640,40)">
+        <text x="0" y="0" font-family="SF Mono,Menlo,monospace" font-size="26" fill="#b9c6d8">■ athlete reports</text>
+        <g id="borg" transform="translate(0,22)"></g>
+        <text x="0" y="590" font-family="SF Mono,Menlo,monospace" font-size="22" fill="#8796ab">Borg RPE · 6 → 20</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="kicker">COMPUTER VISION IN SPORT</div>
+  <h1>EXERTION</h1>
+  <div class="h1b">FROM SKELETON MOTION</div>
+  <div class="sub">Can 3D body tracking tell how hard a squat set felt? Early vs late repetitions × spatial vs spatiotemporal features</div>
+
+  <div class="label">FROM SKELETON TO RPE</div>
+  <div class="pipe">
+    <div class="step"><div class="box"><svg viewBox="0 0 300 230"><g stroke="#e9eef5" stroke-width="7" stroke-linecap="round" fill="none"><path d="M150 52 L150 120 M150 70 L112 102 M150 70 L188 102 M150 120 L126 170 L120 212 M150 120 L174 170 L180 212"/></g><circle cx="150" cy="34" r="16" fill="none" stroke="#e9eef5" stroke-width="7"/><g fill="#4fd1c5"><circle cx="150" cy="70" r="7"/><circle cx="150" cy="120" r="7"/><circle cx="112" cy="102" r="7"/><circle cx="188" cy="102" r="7"/><circle cx="126" cy="170" r="7"/><circle cx="174" cy="170" r="7"/><circle cx="120" cy="212" r="7"/><circle cx="180" cy="212" r="7"/></g></svg></div>
+      <div class="cap"><i>1</i><b>3D skeleton</b><span>32 joints · 30 Hz · 2 Azure Kinects fused</span></div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="box"><svg viewBox="0 0 300 230"><g stroke-width="6" stroke-linecap="round"><line x1="150" y1="130" x2="150" y2="30" stroke="#4fd1c5"/><line x1="150" y1="130" x2="250" y2="130" stroke="#ffb36b"/><line x1="150" y1="130" x2="80" y2="190" stroke="#9fb3cc"/></g><circle cx="150" cy="130" r="12" fill="#e9eef5"/><text x="160" y="40" fill="#4fd1c5" font-size="22" font-family="Menlo">up</text><text x="215" y="160" fill="#ffb36b" font-size="22" font-family="Menlo">fwd</text><text x="40" y="215" fill="#9fb3cc" font-size="22" font-family="Menlo">side</text></svg></div>
+      <div class="cap"><i>2</i><b>Body frame</b><span>pelvis-centred, rotation-free, ÷ leg length</span></div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="box"><svg viewBox="0 0 300 230" id="mini"></svg></div>
+      <div class="cap"><i>3</i><b>Repetitions</b><span>pelvis height → early / late third</span></div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="box"><svg viewBox="0 0 300 230"><g fill="#9fb3cc"><rect x="40" y="40" width="26" height="150" rx="4" opacity=".9"/><rect x="74" y="80" width="26" height="110" rx="4" opacity=".7"/><rect x="108" y="60" width="26" height="130" rx="4" opacity=".8"/><rect x="142" y="120" width="26" height="70" rx="4" opacity=".6"/></g><g fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round"><path d="M190 150 C210 60 230 60 250 150 S 270 120 280 100"/></g><text x="40" y="222" fill="#b9c6d8" font-size="21" font-family="Menlo">spatial · temporal</text></svg></div>
+      <div class="cap"><i>4</i><b>Features</b><span>290 spatial · 132 per-rep + 1D-CNN</span></div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="box"><svg viewBox="0 0 300 230"><path d="M50 170 A100 100 0 0 1 250 170" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="18" stroke-linecap="round"/><path d="M50 170 A100 100 0 0 1 222 103" fill="none" stroke="#ffb36b" stroke-width="18" stroke-linecap="round"/><line x1="150" y1="170" x2="212" y2="112" stroke="#e9eef5" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="170" r="11" fill="#e9eef5"/><text x="150" y="216" text-anchor="middle" fill="#e9eef5" font-size="30" font-weight="700" font-family="-apple-system,Helvetica">RPE 6–20</text></svg></div>
+      <div class="cap"><i>5</i><b>Borg RPE</b><span>Ridge / RF / GBM, tuned in-fold</span></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">1.83 <small>vs 1.82</small></div><div class="t">MAE (Borg points): best skeleton model vs. <b>mean baseline</b><br>→ RPE of a <b>new person</b> is not predictable</div></div>
+    <div class="stat"><div class="n">12<small> / 12</small></div><div class="t">people whose <b>late reps are slower</b><br>(ascent time +0.13 s vs early reps)</div></div>
+    <div class="stat"><div class="n">0.80</div><div class="t">AUC: skeleton flags sets with<br><b>≥ 20 % flywheel power loss</b> (LOSO)</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="card">
+        <h2>Question</h2>
+        <div class="rq">Does skeleton-based RPE estimation differ between early- and late-set repetitions, and does it depend on spatial-only vs spatiotemporal features?</div>
+        <div class="hyp">
+          <b>H1</b><span>early ≠ late segment</span><span class="chip">NOT SUPPORTED</span>
+          <b>H2</b><span>spatiotemporal &gt; spatial</span><span class="chip">NOT SUPPORTED</span>
+          <b>H3</b><span>effect depends on features</span><span class="chip">NOT SUPPORTED</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Data &amp; fair test</h2>
+        <ul>
+          <li><b>PERSIST</b> [1]: 12 people × 12 sets × 12 flywheel squats, Borg RPE after each set. <b>133 sets</b> pass quality checks.</li>
+          <li>Prior work [2] estimates RPE from these skeletons but not <i>where in the set</i> the signal lies.</li>
+          <li><b>Leave-one-subject-out</b>, 12 identical folds; model chosen on training people only.</li>
+          <li>95 % CI by participant bootstrap; Wilcoxon + Holm. A win needs CI excluding 0, p &lt; .05 and ≥ 0.5 points.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Live demo · Tahoe web app</h2>
+        <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:center">
+        <img src="img/app_result_crop.png" style="width:100%;border-radius:10px;display:block;border:2px solid rgba(255,255,255,.14)">
+        <p style="margin:0;font-size:20.5px">Phone camera → <b>MediaPipe Pose</b> → same pipeline: reps, estimate, form checks, fatigue across sets. <span class="fc">(Synthetic demo person.)</span></p></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Results vs baselines</h2>
+        <table>
+          <tr><th>Condition (133 sets)</th><th>MAE [95 % CI]</th><th>ρ within</th></tr>
+          <tr><td>early · spatial</td><td class="num">1.86 [1.53, 2.20]</td><td class="num">0.25</td></tr>
+          <tr><td>late · spatial</td><td class="num">1.83 [1.52, 2.11]</td><td class="num">0.39</td></tr>
+          <tr><td>early · spatiotemporal</td><td class="num">1.91 [1.57, 2.25]</td><td class="num">0.33</td></tr>
+          <tr><td>late · spatiotemporal</td><td class="num">1.89 [1.50, 2.34]</td><td class="num">0.43</td></tr>
+          <tr><td>1D-CNN early / late</td><td class="num">1.82 / 1.83</td><td class="num">0.22 / 0.30</td></tr>
+          <tr class="base"><td>mean baseline</td><td class="num">1.82 [1.52, 2.13]</td><td class="num">—</td></tr>
+          <tr class="ref"><td>set number only (no vision)</td><td class="num">1.37</td><td class="num">0.88</td></tr>
+        </table>
+        <div class="fig"><img src="../results/figures/05_condition_mae.png" style="width:66%;margin:0 auto"></div>
+        <div class="fc">Out-of-fold MAE with participant-bootstrap 95 % CIs. Contrasts: late − early −0.02 [−0.15, 0.09]; spatiotemporal − spatial +0.05 [−0.10, 0.23]; all Holm p = 1.0. Same picture in 9 robustness setups (MAE 1.74–1.94).</div>
+      </div>
+      <div class="card concl">
+        <h2>Conclusion</h2>
+        <ul>
+          <li>Absolute RPE for a <b>new person</b>: no condition beats the mean.</li>
+          <li>Segment and temporal modelling: <b>no measurable difference</b>.</li>
+          <li>The skeleton <b>does</b> capture fatigue within a person.</li>
+          <li><b>Next:</b> personal calibration, objective fatigue targets, larger cohort.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Why it fails</h2>
+        <div class="fig"><img src="../results/figures/12_failure_participant_offset.png" style="width:56%;margin:0 auto"></div>
+        <p class="fc">Mean signed error per person vs their mean RPE (r = −0.93).</p>
+        <p>Low raters are over-estimated, high raters under-estimated: models collapse to the mean. <b>How</b> someone squats does not reveal <b>where on the scale</b> they habitually rate.</p>
+      </div>
+      <div class="card">
+        <h2>What the camera <i>does</i> see</h2>
+        <div class="fig"><img src="../results/figures/fatigue_camera_vs_flywheel.png" style="width:50%;margin:0 auto"></div>
+        <p class="fc">Camera pelvis-velocity loss vs flywheel power loss, 126 sets (exploratory).</p>
+        <ul>
+          <li>Late reps slower in <b>12/12</b> people: ascent +0.13 s, hip range +4.2°.</li>
+          <li>Mechanical fatigue from the skeleton: <span class="hl">MAE 11.4 vs 15.6</span> (Δ −4.1 [−7.6, −1.3]), AUC 0.80.</li>
+          <li>But power loss tracks RPE only weakly (ρ 0.27); set number strongly (ρ 0.88).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="names">Temurbek Muxammadiyev<em>230148</em><span>·</span>Temurbek Maksudov<em>210721</em><span>·</span>Muhammadayubkhon Sharipkhonov<em>230217</em></div>
+  <div class="adv">CS1-23 · Instructor: Ibragim Atadjanov</div>
+  <div class="meta">
+    <div><b>References.</b> [1] Albert et al., PERSIST, <i>Data</i> 8(1):9, 2023, doi:10.3390/data8010009 (Zenodo 7437230; restricted access, not redistributed). [2] Albert &amp; Arnrich, <i>BSPC</i> 89:105701, 2024. [3] Borg, <i>MSSE</i> 14:377, 1982. MediaPipe Pose (Google), scikit-learn, PyTorch. <b>Limitations:</b> 12 young trained men; one label per set; RPE rises with set order; the camera-fatigue analysis is exploratory. The hero artwork is a schematic drawing, not participant data.</div>
+    <div><div class="repo">{{REPO}}</div><span class="mono">./run_all.sh</span> reproduces all tables and figures (seed 42, settings in <span class="mono">src/rpe/config.py</span>).<br><b>AI assistance:</b> an AI assistant helped draft code, figures and text; the team designed, checked and is responsible for the work.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+  // squat figure, side view (schematic)
+  const bottom={head:[640,330],neck:[625,398],sh:[615,420],el:[735,470],wr:[850,470],hip:[470,700],kn:[690,750],an:[610,965],toe:[700,982]};
+  const stand={head:[560,95],neck:[560,165],sh:[560,185],el:[650,250],wr:[760,250],hip:[555,520],kn:[580,745],an:[585,965],toe:[675,982]};
+  const bones=[["neck","sh"],["sh","hip"],["sh","el"],["el","wr"],["hip","kn"],["kn","an"],["an","toe"]];
+  const draw=(P,g,w)=>{bones.forEach(([a,b])=>el("line",{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]},g));el("circle",{cx:P.head[0],cy:P.head[1],r:48,"stroke-width":w},g);};
+  draw(stand,document.getElementById("ghost"),12);
+  const pose=document.getElementById("pose");
+  const far={hip:[485,690],kn:[715,735],an:[640,962],toe:[730,980]};
+  [["hip","kn"],["kn","an"],["an","toe"]].forEach(([a,b])=>el("line",{x1:far[a][0],y1:far[a][1],x2:far[b][0],y2:far[b][1],"stroke-opacity":".35"},pose));
+  draw(bottom,pose,14);
+  const J=document.getElementById("joints");
+  ["neck","sh","el","wr","hip","kn","an","toe"].forEach(k=>{
+    const hot=(k=="hip"||k=="kn");
+    el("circle",{cx:bottom[k][0],cy:bottom[k][1],r:hot?70:38,fill:hot?"url(#glowA)":"url(#glow)"},J);
+    el("circle",{cx:bottom[k][0],cy:bottom[k][1],r:hot?13:10,fill:hot?"#ffb36b":"#4fd1c5",stroke:"#0d131d","stroke-width":4},J);
+  });
+  const H=document.getElementById("hud");
+  const bracket=(cx,cy,s,label)=>{const g=el("g",{stroke:"#dbe4ef","stroke-width":4,fill:"none","stroke-opacity":".85"},H);const L=26;
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{const x=cx+sx*s,y=cy+sy*s;el("path",{d:`M${x} ${y-sy*L} L${x} ${y} L${x-sx*L} ${y}`},g);});
+    el("rect",{x:cx-s,y:cy-s-44,width:14,height:14,fill:"#dbe4ef"},H);
+    const t=el("text",{x:cx-s+24,y:cy-s-31},H);t.textContent=label;};
+  bracket(bottom.hip[0],bottom.hip[1],70,"hip");
+  bracket(bottom.kn[0],bottom.kn[1],70,"knee");
+  // pelvis trace (schematic: ascent slows over 12 reps)
+  const W=840,Y0=60,Y1=360;let t=0;const seg=[];
+  for(let i=0;i<12;i++){const a=.7+.9*Math.pow(i/11,1.5);seg.push([t,.9,a,.25]);t+=.9+a+.25;}
+  const X=v=>W*v/t;let d=`M0 ${Y0}`;
+  seg.forEach(([s,de,a,p])=>{for(let k=1;k<=16;k++){const u=k/16;d+=` L${X(s+u*de).toFixed(1)} ${(Y0+(Y1-Y0)*(1-Math.cos(Math.PI*u))/2).toFixed(1)}`;}
+    for(let k=1;k<=16;k++){const u=k/16;d+=` L${X(s+de+u*a).toFixed(1)} ${(Y0+(Y1-Y0)*(1-(1-Math.cos(Math.PI*u))/2)).toFixed(1)}`;}
+    d+=` L${X(s+de+a+p).toFixed(1)} ${Y0}`;});
+  document.getElementById("trace").setAttribute("d",d);
+  const e=document.getElementById("early"),l=document.getElementById("late");
+  e.setAttribute("x",0);e.setAttribute("width",X(seg[4][0]));
+  l.setAttribute("x",X(seg[8][0]));l.setAttribute("width",W-X(seg[8][0]));
+  document.getElementById("tE").setAttribute("x",10);document.getElementById("tL").setAttribute("x",X(seg[8][0])+10);
+  // Borg scale (vertical, 20 on top)
+  const B=document.getElementById("borg");
+  for(let v=20;v>=6;v--){const y=(20-v)*35;const sel=v==15;
+    el("rect",{x:sel?0:10,y:y,width:sel?150:120,height:30,rx:7,fill:`hsl(${170-(v-6)*11},62%,${sel?62:46}%)`,opacity:sel?1:.55},B);
+    const tx=el("text",{x:sel?170:145,y:y+24,"font-family":"SF Mono,Menlo,monospace","font-size":sel?30:21,fill:sel?"#fff":"#9aa8ba","font-weight":sel?"700":"400"},B);tx.textContent=v+(sel?" ←":"");}
+  // mini trace (pipeline step 3)
+  const M=document.getElementById("mini");let md="M20 60";const mt=[];let tt=0;for(let i=0;i<5;i++){mt.push(tt);tt+=1+.12*i;}
+  const MX=v=>20+260*v/tt;mt.forEach((s,i)=>{const a=.5+.12*i;for(let k=1;k<=12;k++){const u=k/12;md+=` L${MX(s+u*.5).toFixed(1)} ${(60+110*(1-Math.cos(Math.PI*u))/2).toFixed(1)}`;}for(let k=1;k<=12;k++){const u=k/12;md+=` L${MX(s+.5+u*a).toFixed(1)} ${(170-110*(1-Math.cos(Math.PI*u))/2).toFixed(1)}`;}});
+  el("rect",{x:20,y:40,width:MX(mt[2])-20,height:150,fill:"#4fd1c5",opacity:.15,rx:6},M);
+  el("rect",{x:MX(mt[3]),y:40,width:280-MX(mt[3]),height:150,fill:"#ffb36b",opacity:.18,rx:6},M);
+  el("path",{d:md,fill:"none",stroke:"#e9eef5","stroke-width":5},M);
+})();
+</script>
+</body>
+</html>
