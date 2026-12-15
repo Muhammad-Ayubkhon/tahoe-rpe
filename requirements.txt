@@ -1,0 +1,12 @@
+# Tested with Python 3.9 on macOS (arm64). numpy 1.26 is pinned on purpose: numpy 2.0 wheels
+# using Apple Accelerate emit spurious matmul RuntimeWarnings on recent macOS.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+torch==2.8.0
+matplotlib==3.9.4
+pillow==11.3.0
+pytest==8.4.2
+# optional: live webcam demo (scripts/webcam_demo.py); brings opencv-contrib-python
+mediapipe==0.10.21

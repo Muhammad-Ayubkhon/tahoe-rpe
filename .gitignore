@@ -1,0 +1,34 @@
+# Restricted dataset — never commit or redistribute (PERSIST terms of use)
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+results/log_*.txt
+
+# Per-set RPE labels / predictions are derived from the restricted dataset — keep local only.
+# (`./run_all.sh` regenerates them.)
+results/predictions*.csv
+results/tables/manifest.*
+results/tables/segmentation_summary.csv
+results/tables/excluded_sets.*
+results/tables/failure_cases_worst_predictions.*
+results/tables/camera_quality.csv
+
+# MediaPipe runtime + pose models for the web app (~60 MB): `python webapp/fetch_assets.py` downloads them
+webapp/static/vendor/
+
+# self-signed certificate for --lan mode (phone access)
+webapp/.cert/
+
+# static build for Netlify: `python webapp/build_static.py` (contains the exported model parameters)
+webapp/dist/
+webapp/.netlify_site
+
+# full skeleton animation of one participant's set = dataset content; generated locally by demo_predict.py --gif
+results/figures/demo_*.gif
+
+# intermediate build files of the submission PDFs (submission/build.py)
+submission/paper.html
+submission/_poster_build.html
