@@ -11,7 +11,7 @@ point, so each person should reread and rephrase their own part before sending.
 **Links in every email** (replace the placeholders):
 - GitHub repository: `https://github.com/Muhammad-Ayubkhon/tahoe-rpe`
 - Demo video: `https://drive.google.com/file/d/1i1XxvGAvWyA_plNAMO2j_EeQ5i6kwGpk/view?usp=drivesdk` (Google Drive, anyone with the link can view)
-- Slides: none; we present the poster, as the guide allows.
+- Slides: presentation/Tahoe_P29_Presentation.pptx in the repository and in the Drive folder.
 
 ---
 
