@@ -20,7 +20,7 @@ const EXACT = {
   "УСТАНОВИТЬ": "INSTALL", "Установить как приложение": "Install as an app", "Language / Язык": "Language / Язык",
   "Профиль и настройки": "Profile and settings", "Боковая панель": "Side panel", "Состояние камеры": "Camera status",
   "Инструменты: 1ПМ, блины, разминка": "Tools: 1RM, plates, warm-up",
-  "Камера выключена": "Camera is off", "Выключить камеру": "Turn camera off", "Камера выключена. Включите её снова или запустите демо-подход.": "Camera is off. Turn it on again or run a demo set.", "ВКЛЮЧИТЬ КАМЕРУ": "TURN ON CAMERA", "ДЕМО-ПОДХОД": "DEMO SET",
+  "Камера выключена": "Camera is off", "Выключить камеру": "Turn camera off", "Камера выключена. Включите её снова или запустите демо-подход.": "Camera is off. Turn it on again or run a demo set.", "ВКЛЮЧИТЬ КАМЕРУ": "TURN ON CAMERA", "ДЕМО-ПОДХОД": "DEMO SET", "ВИДЕО-ФАЙЛ": "VIDEO FILE", "Разобрать записанное видео подхода (файл с телефона)": "Analyse a recorded set video (file from a phone)", "Загрузка модели позы…": "Loading the pose model…", "Не удалось загрузить модель позы": "Could not load the pose model", "Видео разобрано": "Video analysed", "Видео разбирается как приседания: только для них есть оценка модели": "The video is analysed as squats: the model only estimates squats",
   "Поставьте ноутбук на уровне пояса.": "Put the laptop at waist height.",
   "Встаньте под углом 45° в 2–3 м: видны голова и стопы.": "Stand at 45°, 2–3 m away: head and feet in view.",
   "Покажите 👍 в камеру — подход начнётся, 👎 — закончится.": "Show 👍 to the camera to start a set, 👎 to finish it.",
@@ -222,6 +222,7 @@ Object.assign(EXACT, {
 });
 
 const PATTERNS = [
+ [/^Разбор видео «(.+)» \(×0\.5\)\. Подход закончится сам в конце ролика\.$/, "Analysing video “$1” (×0.5). The set ends by itself at the end of the clip."], [/^Видео не открылось: (.+)$/, "The video did not open: $1"],
   [/^(\d+) повторений$/i, "$1 reps"], [/^(\d+) ПОВТОРЕНИЙ$/, "$1 REPS"], [/^(\d+) ПОВТОРЕНИЯ$/, "$1 REPS"], [/^(\d+) ПОВТОРЕНИЕ$/, "$1 REP"],
   [/^· ([\d.]+) С$/, "· $1 S"], [/^Отдых (\d+:\d+)$/, "Rest $1"], [/^ПОДХОД (\d+) · СЕГОДНЯ · ОЦЕНКА RPE$/, "SET $1 · TODAY · RPE ESTIMATE"],
   [/^ПОДХОД (\d+) · СЕГОДНЯ · СЧЁТ И ТЕХНИКА$/, "SET $1 · TODAY · COUNT & TECHNIQUE"],

@@ -56,6 +56,7 @@ const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d"), 
 const frameW = () => (demo ? 1280 : video.videoWidth || 1280), frameH = () => (demo ? 720 : video.videoHeight || 720);
 let demo = null;                 // synthetic squatter driving the pipeline instead of the camera
 let vision = null, pose = null, hands = null, stream = null, lastVideoTime = -1, rafId = null;
+let fileMode = null;              // a recorded video file drives the pipeline instead of the live camera
 
 async function makeTask(Task, model, extra) {
   const opts = (delegate) => ({ baseOptions: { modelAssetPath: modelUrl(model), delegate }, runningMode: "VIDEO", ...extra });
@@ -365,7 +366,7 @@ function gestureAction(kind) {
     if (kind === "down") return ["👎 Не сохранять", () => closeResult()];
     return null;
   }
-  if (!$("profileOverlay").hidden || !$("summaryOverlay").hidden || demo) return null;
+  if (!$("profileOverlay").hidden || !$("summaryOverlay").hidden || demo || fileMode) return null;
   if (counting) return kind === "down" ? ["👎 Отменить отсчёт", () => cancelCountdown()] : null;
   if (rec) return kind === "down" || kind === "arms" ? [kind === "down" ? "👎 Закончить подход" : "Закончить подход", (from) => toggleSet(from)] : null;
   if ($("btnSet").disabled) return null;
@@ -397,7 +398,7 @@ function updateGesture(lm, now, handRes) {
 // ------------------------------------------------------------------ main loop + recording
 let rec = null, counting = false, frames = 0, fpsT = performance.now();
 function loop() {
-  const now = performance.now();
+  let now = performance.now();
   let lm = null, handRes = null, fresh = false;
   if (demo) {
     if (now - demo.last >= 33) {                       // ~30 frames per second, like a webcam
@@ -408,8 +409,12 @@ function loop() {
     }
   } else if (pose && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
     lastVideoTime = video.currentTime; fresh = true;
+    if (fileMode) {                                  // video clock: speeds stay true at any playback rate
+      now = Math.max(Math.round(fileMode.base + video.currentTime * 1000), fileMode.last + 1);   // MediaPipe needs strictly rising ms
+      fileMode.last = now;
+    }
     lm = pose.detectForVideo(video, now).landmarks?.[0];
-    handRes = handsNeeded() ? hands.detectForVideo(video, now) : null;
+    handRes = !fileMode && handsNeeded() ? hands.detectForVideo(video, now) : null;
   }
   if (fresh) {
     const m = lm ? measure(EX().kind, lm, frameW(), frameH()) : null;
@@ -418,7 +423,7 @@ function loop() {
     if (lm) drawBody(lm, m); else smooth = null;
     updateLimbs(lm, handsOn() ? drawHands(handRes, lm) : (handRes?.landmarks?.length || 0));
     updateCounter(m, now);
-    updateGesture(lm, now, handRes);
+    if (!fileMode) updateGesture(lm, now, handRes);
     if (rec) {
       if (lm) {
         rec.times.push(now / 1000);
@@ -430,7 +435,7 @@ function loop() {
     frames += 1;
     if (now - fpsT > 1000) { $("fps").textContent = `${Math.round(frames * 1000 / (now - fpsT))} к/с`; frames = 0; fpsT = now; }
   }
-  rafId = demo || stream ? requestAnimationFrame(loop) : null;
+  rafId = demo || stream || fileMode ? requestAnimationFrame(loop) : null;
 }
 
 // ------------------------------------------------------------------ demo set: a synthetic person, no camera
@@ -465,6 +470,42 @@ function endDemo() {
   else { cancelAnimationFrame(rafId); $("camMsg").hidden = false; $("btnSet").disabled = true; $("setHint").textContent = "Сначала включите камеру или запустите демо-подход."; }
 }
 $("btnDemoSet").addEventListener("click", startDemoSet);
+
+// ------------------------------------------------------------------ recorded video file
+$("btnVideo").addEventListener("click", () => { if (!rec && !counting && !demo && !fileMode) $("videoFile").click(); });
+$("videoFile").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0]; e.target.value = "";
+  if (!file) return;
+  const msg = $("camMsg"), title = msg.querySelector(".cm-title");
+  title.textContent = "Загрузка модели позы…";
+  try { await initPose(); } catch (err) { title.textContent = "Не удалось загрузить модель позы"; return; }
+  if (stream) { stopStream(); $("btnCamOff").hidden = true; $("railStatus").classList.remove("live"); }
+  if (EX().kind !== "squat") { P().exercise = "bodyweight"; S.save(); applyProfile(); toast("Видео разбирается как приседания: только для них есть оценка модели"); }
+  const url = URL.createObjectURL(file);
+  fileMode = { url, base: Math.round(performance.now()) + 1000, last: 0 };
+  video.srcObject = null; video.src = url; video.muted = true; video.loop = false; video.playsInline = true;
+  try { await new Promise((ok, bad) => { video.onloadeddata = ok; video.onerror = () => bad(new Error("формат не поддерживается")); }); }
+  catch (err) { endFile(); msg.hidden = false; title.textContent = "Видео не открылось: " + err.message; return; }
+  cam.classList.add("file");
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight; smooth = null; lastVideoTime = -1;
+  msg.hidden = true; $("btnSet").disabled = false;
+  video.playbackRate = 0.5;                       // slower playback: every frame gets a pose estimate
+  video.onended = () => { if (rec) toggleSet(); else endFile(); };
+  cancelAnimationFrame(rafId); loop();
+  beginSet();
+  $("setHint").textContent = `Разбор видео «${file.name}» (×0.5). Подход закончится сам в конце ролика.`;
+  await video.play();
+});
+function endFile() {
+  if (!fileMode) return;
+  video.pause(); video.onended = null; video.removeAttribute("src"); video.load();
+  URL.revokeObjectURL(fileMode.url); fileMode = null; smooth = null;
+  cam.classList.remove("file");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  cancelAnimationFrame(rafId); rafId = null;
+  const msg = $("camMsg"); msg.querySelector(".cm-title").textContent = "Видео разобрано";
+  msg.hidden = false; $("btnCam").disabled = false; $("btnSet").disabled = true;
+}
 
 let cdTimer = null;
 function beginSet() {
@@ -511,8 +552,9 @@ function toggleSet(gestureStart) {
   $("btnSet").textContent = "НАЧАТЬ ПОДХОД"; $("btnSet").classList.remove("stop");
   $("setHint").textContent = "";
   speak("Стоп");
+  data.w = frameW(); data.h = frameH();          // keep the frame size: the video file is closed below
   const wasDemo = !!demo;
-  endDemo();
+  endDemo(); endFile();
   analyse(data, fsm, wasDemo);
 }
 $("btnSet").addEventListener("click", () => toggleSet());
@@ -546,7 +588,7 @@ async function analyse(data, live, isDemo = false) {
     if (data.lm.length < 60) throw new Error("Слишком мало кадров с человеком в кадре. Проверьте, что метки «Ноги» и «Стопы» горят белым, и запишите подход заново.");
     let out;
     if (ex.model) {
-      out = await analyseSet({ times: data.times, lm: data.lm, vis: data.vis, width: frameW(), height: frameH() },
+      out = await analyseSet({ times: data.times, lm: data.lm, vis: data.vis, width: data.w || frameW(), height: data.h || frameH() },
         (text) => { $("resLoadText").textContent = text; });
     } else {
       if (!reps.length) throw new Error("Не найдено ни одного полного повторения. Проверьте, что нужные суставы видны, и повторите.");
@@ -554,7 +596,7 @@ async function analyse(data, live, isDemo = false) {
       out = { n_reps: reps.length, seconds: Math.round((data.times.at(-1) - data.times[0]) * 10) / 10, predictions: null,
         model_mean: null, reps: tempo, fatigue: localFatigue(tempo), warnings: [] };
     }
-    current = { ...out, isDemo, exKey: P().exercise, own: null, live: liveInfo, data, aspect: frameW() / frameH() };
+    current = { ...out, isDemo, exKey: P().exercise, own: null, live: liveInfo, data, aspect: (data.w || frameW()) / (data.h || frameH()) };
     renderResult();
     countNum($("resReps"), 700); countAll($("resTech"), ".v"); countAll($("resConds"), ".cond b");
     watchCharts($("resultOverlay")); replay($("tempoChart")); replay($("resConds"));
