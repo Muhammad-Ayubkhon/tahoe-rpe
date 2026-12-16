@@ -52,7 +52,7 @@ results/tables/     CSV + Markdown result tables
 results/figures/    PNG figures (the demo GIF is generated locally, not published)
 reports/            final report
 docs/               research proposal (PDF)
-presentation/       talk plan, per-speaker scripts, Q&A preparation, demo checklist
+presentation/       slides (Tahoe_P29_Presentation.pptx), talk plan, per-speaker scripts, Q&A, demo checklist
 webapp/             Tahoe Gym: local web app for gym users built on the project models
 start.command       one-click start of the web app (macOS)
 ```
