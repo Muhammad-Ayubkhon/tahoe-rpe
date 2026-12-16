@@ -10,7 +10,7 @@ point, so each person should reread and rephrase their own part before sending.
 
 **Links in every email** (replace the placeholders):
 - GitHub repository: `https://github.com/Muhammad-Ayubkhon/tahoe-rpe`
-- Demo video: `<VIDEO_LINK>` (the recording is ~0.9 GB, so send a Google Drive link with "anyone with the link can view")
+- Demo video: `https://drive.google.com/file/d/1i1XxvGAvWyA_plNAMO2j_EeQ5i6kwGpk/view?usp=drivesdk` (Google Drive, anyone with the link can view)
 - Slides: none; we present the poster, as the guide allows.
 
 ---
@@ -24,7 +24,7 @@ Dear Dr Atadjanov,
 Please find attached the research paper and the A1 poster of our final project, P29 "Tahoe: Skeleton-Based Estimation of Perceived Exertion During Resistance Training" (team: Temurbek Muxammadiyev 230148, Temurbek Maksudov 210721, Muhammadayubkhon Sharipkhonov 230217).
 
 - GitHub repository: https://github.com/Muhammad-Ayubkhon/tahoe-rpe
-- Demo video: <VIDEO_LINK>
+- Demo video: https://drive.google.com/file/d/1i1XxvGAvWyA_plNAMO2j_EeQ5i6kwGpk/view?usp=drivesdk
 
 **My contribution.** I was responsible for the data side of the project:
 
@@ -49,7 +49,7 @@ Dear Dr Atadjanov,
 Please find attached the research paper and the A1 poster of our final project, P29 "Tahoe: Skeleton-Based Estimation of Perceived Exertion During Resistance Training" (team: Temurbek Muxammadiyev 230148, Temurbek Maksudov 210721, Muhammadayubkhon Sharipkhonov 230217).
 
 - GitHub repository: https://github.com/Muhammad-Ayubkhon/tahoe-rpe
-- Demo video: <VIDEO_LINK>
+- Demo video: https://drive.google.com/file/d/1i1XxvGAvWyA_plNAMO2j_EeQ5i6kwGpk/view?usp=drivesdk
 
 **My contribution.** As team lead, I defined the research question and the three hypotheses, and designed the evaluation:
 
@@ -76,7 +76,7 @@ Dear Dr Atadjanov,
 Please find attached the research paper and the A1 poster of our final project, P29 "Tahoe: Skeleton-Based Estimation of Perceived Exertion During Resistance Training" (team: Temurbek Muxammadiyev 230148, Temurbek Maksudov 210721, Muhammadayubkhon Sharipkhonov 230217).
 
 - GitHub repository: https://github.com/Muhammad-Ayubkhon/tahoe-rpe
-- Demo video: <VIDEO_LINK>
+- Demo video: https://drive.google.com/file/d/1i1XxvGAvWyA_plNAMO2j_EeQ5i6kwGpk/view?usp=drivesdk
 
 **My contribution.** I worked on the two representations and the models:
 
