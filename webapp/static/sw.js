@@ -2,7 +2,7 @@
 // App code: network first (updates show at once), cache as the offline fallback.
 // vendor/ (MediaPipe runtime, models, fonts) never changes for a version: cache first.
 // /api/ is never cached: the analysis needs the local server (the static build analyses in a worker).
-const VERSION = "tahoe-v12";
+const VERSION = "tahoe-v13";
 const SHELL = ["./", "index.html", "style.css", "app.js", "store.js", "exercises.js", "charts.js", "replay.js", "demo.js", "muscles.js", "body3d.js", "engine.js", "fatigue.js",
   "tools.js", "fx.js", "gestures.js", "voice.js", "i18n.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "vendor/fonts/montserrat.css"];

@@ -222,6 +222,8 @@ Object.assign(EXACT, {
 });
 
 const PATTERNS = [
+ [/^Разрешите камеру в браузере \(значок в адресной строке; на телефоне — настройки сайта\)\. Браузер не даёт камеру: откройте сайт по https:\/\/ \(на телефоне http:\/\/ не работает\)\.$/, "Allow the camera in the browser (address-bar icon; on a phone: site settings). The browser gives no camera: open the site over https:// (http:// does not work on a phone)."],
+ [/^Разрешите камеру в браузере \(значок в адресной строке; на телефоне — настройки сайта\)\. ?(.*)$/, "Allow the camera in the browser (address-bar icon; on a phone: site settings). $1"],
  [/^Разбор видео «(.+)» \(×0\.5\)\. Подход закончится сам в конце ролика\.$/, "Analysing video “$1” (×0.5). The set ends by itself at the end of the clip."], [/^Видео не открылось: (.+)$/, "The video did not open: $1"],
   [/^(\d+) повторений$/i, "$1 reps"], [/^(\d+) ПОВТОРЕНИЙ$/, "$1 REPS"], [/^(\d+) ПОВТОРЕНИЯ$/, "$1 REPS"], [/^(\d+) ПОВТОРЕНИЕ$/, "$1 REP"],
   [/^· ([\d.]+) С$/, "· $1 S"], [/^Отдых (\d+:\d+)$/, "Rest $1"], [/^ПОДХОД (\d+) · СЕГОДНЯ · ОЦЕНКА RPE$/, "SET $1 · TODAY · RPE ESTIMATE"],

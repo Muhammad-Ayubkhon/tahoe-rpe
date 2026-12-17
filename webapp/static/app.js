@@ -75,14 +75,26 @@ async function initHands() {
     numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
 }
 function stopStream() { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; }
-async function startCamera(deviceId) {
-  stopStream();
+async function getCam(deviceId) {
   const vc = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
   if (deviceId) vc.deviceId = { exact: deviceId };
-  stream = await navigator.mediaDevices.getUserMedia({ video: vc, audio: false });
-  video.srcObject = stream;
+  else vc.facingMode = "user";
+  return navigator.mediaDevices.getUserMedia({ video: vc, audio: false });
+}
+async function startCamera(deviceId) {
+  if (!navigator.mediaDevices?.getUserMedia)
+    throw new Error("Браузер не даёт камеру: откройте сайт по https:// (на телефоне http:// не работает).");
+  stopStream();
+  try { stream = await getCam(deviceId); }
+  catch (e) {                        // phones change camera ids every session: fall back to any camera
+    if (!deviceId) throw e;
+    P().camId = ""; S.save(); deviceId = undefined;
+    stream = await getCam();
+  }
+  video.srcObject = stream; video.muted = true; video.playsInline = true;
   await video.play();
   canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  lastVideoTime = -1; smooth = null;
   const cur = stream.getVideoTracks()[0].getSettings().deviceId || "";
   const cams = await listCameras(cur);
   if (!deviceId && !P().camId) {      // first start: prefer the built-in Mac camera over an iPhone
@@ -108,11 +120,12 @@ $("btnCam").addEventListener("click", async () => {
   title.textContent = "Загрузка моделей позы и рук…";
   $("btnCam").disabled = true;
   try {
-    await initPose(); await initHands(); await startCamera(P().camId || undefined);
+    if (!pose) await initPose();       // keep the loaded model: re-creating it after camera off broke tracking
+    await initHands(); await startCamera(P().camId || undefined);
   } catch (e) {
     if (P().camId) { P().camId = ""; S.save(); }
     title.textContent = "Камера недоступна";
-    msg.querySelector(".cm-note").textContent = "Разрешите камеру в браузере (значок в адресной строке) и в Системных настройках → Конфиденциальность → Камера. " + (e.message || "");
+    msg.querySelector(".cm-note").textContent = "Разрешите камеру в браузере (значок в адресной строке; на телефоне — настройки сайта). " + (e.message || "");
     $("btnCam").disabled = false;
     return;
   }
@@ -133,7 +146,7 @@ function cameraOff() {
   if (!stream) return;
   if (rec || counting) { toast("Сначала закончите подход"); return; }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  stopStream(); video.srcObject = null;
+  stopStream(); video.srcObject = null; lastVideoTime = -1;
   if (!demo) { cancelAnimationFrame(rafId); rafId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
   smooth = null;
   const msg = $("camMsg");
@@ -478,7 +491,7 @@ $("videoFile").addEventListener("change", async (e) => {
   if (!file) return;
   const msg = $("camMsg"), title = msg.querySelector(".cm-title");
   title.textContent = "Загрузка модели позы…";
-  try { await initPose(); } catch (err) { title.textContent = "Не удалось загрузить модель позы"; return; }
+  try { if (!pose) await initPose(); } catch (err) { title.textContent = "Не удалось загрузить модель позы"; return; }
   if (stream) { stopStream(); $("btnCamOff").hidden = true; $("railStatus").classList.remove("live"); }
   if (EX().kind !== "squat") { P().exercise = "bodyweight"; S.save(); applyProfile(); toast("Видео разбирается как приседания: только для них есть оценка модели"); }
   const url = URL.createObjectURL(file);
